@@ -92,9 +92,9 @@ choice to the signup UI. Do not infer ownership from an existing setup link.
 
 For reading conversations, or for a reply the user wants to review before it is sent,
 open `kapso_inbox_open` with the proposed draft. The user reviews and sends from the
-inbox UI; that view never sends. When the user asks you to reply to or message a
-customer, send it with `inbox_reply` (Kapso Inbox threads) or `send_whatsapp_message`
-instead of opening the inbox UI. Use `kapso_inbox_show_conversations` for a requested
+inbox UI; that view never sends. When the user asks you to reply to a customer in a
+Kapso Inbox thread, send it with `inbox_reply`, which records the reply as the user's.
+Use `send_whatsapp_message` only for WhatsApp sends outside an Inbox thread. Use `kapso_inbox_show_conversations` for a requested
 set of conversation cards, based on actual search results. Pass only project-scoped IDs
 returned by the connected tools. Use `kapso_inbox_draft_template` for a reviewed
 template draft when applicable. Do not invoke app-only send, assignment, contact-edit,

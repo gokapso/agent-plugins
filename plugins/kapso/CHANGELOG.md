@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Separated sending from reviewing in the inbox guidance: a request to reply or message a customer sends with `inbox_reply` or `send_whatsapp_message`; `kapso_inbox_open` is for drafts the user reviews and sends.
+- Separated sending from reviewing in the inbox guidance: a reply in a Kapso Inbox thread sends with `inbox_reply`, other WhatsApp sends use `send_whatsapp_message`; `kapso_inbox_open` is for drafts the user reviews and sends.
 
 ## ChatGPT publication — Nov 10, 2026
 

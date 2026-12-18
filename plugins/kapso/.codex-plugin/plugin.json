@@ -1,6 +1,6 @@
 {
   "name": "app-69e50baf29a48191847ceec3bfd887a4",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "Connect your Kapso account, read and answer WhatsApp conversations, connect numbers, and build or debug WhatsApp automations with Codex.",
   "author": {
     "name": "Kapso",
@@ -101,7 +101,7 @@
         "demo_recording_url": "https://www.tella.tv/video/openai-demo-review-14hi"
       },
       "publication": {
-        "release_notes": "Version 0.1.3 adds OAuth-first account connection instructions, direct WhatsApp connection-path guidance, conversation cards and reviewed inbox reply guidance, and clearer installation instructions. Existing hardened integration scripts are retained."
+        "release_notes": "Version 0.1.4 sends replies in a Kapso Inbox thread with inbox_reply when the user asks to reply, and keeps the inbox card for drafts the user reviews and sends. Version 0.1.3 adds OAuth-first account connection instructions, direct WhatsApp connection-path guidance, conversation cards and reviewed inbox reply guidance, and clearer installation instructions. Existing hardened integration scripts are retained."
       }
     }
   }

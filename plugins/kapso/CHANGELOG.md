@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Separated sending from reviewing in the inbox guidance: a reply in a Kapso Inbox thread sends with `inbox_reply`, other WhatsApp sends use `send_whatsapp_message`; `kapso_inbox_open` is for drafts the user reviews and sends.
+
 ## ChatGPT publication — Nov 10, 2026
 
 - Kapso is now available in the [ChatGPT plugin directory](https://chatgpt.com/plugins/plugin_asdk_app_6ac943a9699c8191afc7dcafdb55d285).

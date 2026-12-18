@@ -208,8 +208,8 @@ if (codexManifest) {
   if (!Array.isArray(iface.defaultPrompt) || iface.defaultPrompt.length < 3) {
     fail("interface.defaultPrompt must include at least three prompts");
   }
-  if (!Array.isArray(iface.screenshots)) {
-    fail("interface.screenshots must be an array");
+  if ("screenshots" in iface) {
+    fail("interface.screenshots is rejected by the OpenAI plugin directory; remove it");
   }
   for (const field of ["composerIcon", "logo"]) {
     if (!isRelativeInside(iface[field])) {

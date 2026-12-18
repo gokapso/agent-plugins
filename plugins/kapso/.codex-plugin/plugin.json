@@ -41,7 +41,6 @@
     "brandColor": "#111827",
     "composerIcon": "./assets/kapso-composer-icon.png",
     "logo": "./assets/kapso-logo.png",
-    "screenshots": [],
     "termsOfServiceURL": "https://kapso.com/terms",
     "supportURL": "https://github.com/gokapso/agent-plugins/issues"
   },

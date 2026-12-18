@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.4
 
 - Separated sending from reviewing in the inbox guidance: a reply in a Kapso Inbox thread sends with `inbox_reply`, other WhatsApp sends use `send_whatsapp_message`; `kapso_inbox_open` is for drafts the user reviews and sends.
 

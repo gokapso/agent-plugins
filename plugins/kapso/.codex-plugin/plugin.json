@@ -32,7 +32,7 @@
     ],
     "defaultPrompt": [
       "Open Kapso",
-      "Show the WhatsApp threads assigned to me",
+      "Show my unread WhatsApp conversations",
       "Build a WhatsApp support agent"
     ],
     "websiteURL": "https://kapso.com",
@@ -56,10 +56,10 @@
               "expected_behavior": "Prerequisite: connect through OAuth as the reviewer account to OpenAI Review (project 544f7146-aaeb-4c8b-ae10-c12b4873729b), which has a connected production WhatsApp number and sample conversations. Call status and open the returned Kapso Inbox (inbox_open) in the same turn. Display the review project threads. Do not ask to connect another number, request an API key, or send messages."
             },
             {
-              "description": "Show the open threads that need the user as cards",
-              "prompt": "Show the WhatsApp threads assigned to me as cards. Don’t mark them read or send anything.",
+              "description": "Find unread threads without changing their read state",
+              "prompt": "Show my unread WhatsApp conversations as cards. Don’t mark them read or send anything.",
               "tools_triggered": "inbox_list_threads, inbox_show_threads",
-              "expected_behavior": "Prerequisite: send a fresh inbound message from a controlled test phone to the review number and take the thread as the reviewer. List the reviewer's open threads, then display the matching project-scoped threads as cards using their actual IDs. Do not mark messages read or send messages. If no threads are assigned, report that truthfully instead of inventing results."
+              "expected_behavior": "Prerequisite: send a fresh inbound message from a controlled test phone to the review number and leave the thread unread. List threads with unread enabled, then display the matching project-scoped threads as cards using their actual IDs. Do not show read threads, mark messages read, or send messages. If no unread threads remain, report that truthfully instead of inventing results."
             },
             {
               "description": "Read and summarize Review Contact conversation history",

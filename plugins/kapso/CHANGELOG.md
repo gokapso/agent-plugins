@@ -4,7 +4,7 @@
 
 - The inbox guidance and review test cases use the new Kapso Inbox views: `inbox_open` for Open Kapso and drafts the user reviews, `inbox_show_threads` for thread cards, and `inbox_list_threads` / `inbox_get_thread` for reading.
 - The classic inbox (`kapso_inbox_*`) opens only when the user asks for the classic or old inbox, or when the server does not list `inbox_open`, as with API-key connections.
-- The unread-conversations starter prompt and review case now ask for the threads assigned to the user: the Kapso Inbox tools do not filter by unread yet.
+- Unread conversations are listed with `inbox_list_threads` and `unread: true`.
 
 ## 0.1.4
 

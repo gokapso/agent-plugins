@@ -35,7 +35,7 @@ specified one, then open the advertised setup tool with that `method`. If its sc
 does not support selecting a method, explain that this setup experience requires an
 updated server. Do not invent an intent argument or claim the choices were opened.
 Do not route them back to the inbox merely because a number exists.
-Preserve other explicit tasks, such as a thread search, logs, or automation
+Preserve other explicit tasks, such as unread conversation search, logs, or automation
 development, rather than replacing them with a generic entry screen.
 
 Respect `project_access.can_connect_whatsapp`; never bypass owner/admin restrictions.
@@ -92,7 +92,8 @@ does not automatically have a paid plan or a connected WhatsApp number.
 When multiple customers exist and the user has not named one, leave the business
 choice to the signup UI. Do not infer ownership from an existing setup link.
 
-Read conversations with `inbox_list_threads` and `inbox_get_thread`. To open the inbox,
+Read conversations with `inbox_list_threads` (pass `unread: true` for unread ones) and
+`inbox_get_thread`. To open the inbox,
 or a reply the user wants to review before it is sent, call `inbox_open` with the
 `thread_id` and the proposed `draft`. The user reviews and sends from the inbox UI;
 that view never sends. When the user asks you to reply to a customer in a Kapso Inbox

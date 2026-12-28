@@ -2,7 +2,7 @@
 
 ## Description
 
-Use Kapso in ChatGPT to find unread WhatsApp conversations, summarize message history, and review replies in the inbox. The package also provides skills, helper scripts, examples, and a remote MCP connection for building, integrating, and observing WhatsApp automations in supported agent hosts.
+Use Kapso in ChatGPT to find the WhatsApp threads that need you, summarize message history, and review replies in the inbox. The package also provides skills, helper scripts, examples, and a remote MCP connection for building, integrating, and observing WhatsApp automations in supported agent hosts.
 
 ## Features
 
@@ -17,7 +17,7 @@ Use Kapso in ChatGPT to find unread WhatsApp conversations, summarize message hi
 
 ### ChatGPT
 
-[Open Kapso in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6ac943a9699c8191afc7dcafdb55d285), connect your Kapso account, and choose a project and permissions. Ask **Open Kapso**, then try **Show my unread WhatsApp conversations** or **Draft a reply for me to review**. Sending a proposed reply requires clicking **Send** in the inbox UI.
+[Open Kapso in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6ac943a9699c8191afc7dcafdb55d285), connect your Kapso account, and choose a project and permissions. Ask **Open Kapso**, then try **Show the WhatsApp threads assigned to me** or **Draft a reply for me to review**. Sending a proposed reply requires clicking **Send** in the inbox UI.
 
 No API key, terminal, or Node.js installation is needed for the ChatGPT plugin.
 
@@ -65,7 +65,7 @@ Start with **Open Kapso** after approving project access. The plugin checks the
 connected project and opens the inbox when a production WhatsApp number exists,
 or the setup UI when the first number still needs connecting. An explicit request
 to connect another number opens setup even when a number already exists. Other
-requests, such as unread conversations or building an agent, keep their own flow.
+requests, such as listing threads or building an agent, keep their own flow.
 The UI tools must be advertised by the connected server; otherwise the plugin
 explains the limitation and uses supported read-only tools.
 For CLI-installed plugins that still need authentication:

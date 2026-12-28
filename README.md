@@ -10,7 +10,7 @@ Missing an agent harness? Open an issue in this repository.
 
 1. Connect your Kapso account, sign in, and choose a project and permissions.
 2. Ask **Open Kapso** to open the inbox for your connected WhatsApp number.
-3. Find unread conversations, summarize message history, or draft a reply. Review or edit the reply, then click **Send** in the inbox UI.
+3. Find the threads that need you, summarize message history, or draft a reply. Review or edit the reply, then click **Send** in the inbox UI.
 
 ChatGPT setup uses browser sign-in; no API key, terminal, or custom marketplace is needed.
 

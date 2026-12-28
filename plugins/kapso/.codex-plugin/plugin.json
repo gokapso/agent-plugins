@@ -1,6 +1,6 @@
 {
   "name": "app-69e50baf29a48191847ceec3bfd887a4",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Connect your Kapso account, read and answer WhatsApp conversations, connect numbers, and build or debug WhatsApp automations with Codex.",
   "author": {
     "name": "Kapso",
@@ -32,7 +32,7 @@
     ],
     "defaultPrompt": [
       "Open Kapso",
-      "Show my unread WhatsApp conversations",
+      "Show the WhatsApp threads assigned to me",
       "Build a WhatsApp support agent"
     ],
     "websiteURL": "https://kapso.com",
@@ -52,32 +52,38 @@
             {
               "description": "Open the connected review inbox",
               "prompt": "Open Kapso.",
-              "tools_triggered": "status, kapso_inbox_open",
-              "expected_behavior": "Prerequisite: connect through OAuth as the reviewer account to OpenAI Review (project 544f7146-aaeb-4c8b-ae10-c12b4873729b), which has a connected production WhatsApp number and sample conversations. Call status and open the returned inbox in the same turn. Display the review project conversations. Do not ask to connect another number, request an API key, or send messages."
+              "tools_triggered": "status, inbox_open",
+              "expected_behavior": "Prerequisite: connect through OAuth as the reviewer account to OpenAI Review (project 544f7146-aaeb-4c8b-ae10-c12b4873729b), which has a connected production WhatsApp number and sample conversations. Call status and open the returned Kapso Inbox (inbox_open) in the same turn. Display the review project threads. Do not ask to connect another number, request an API key, or send messages."
             },
             {
-              "description": "Find unread conversations without changing their read state",
-              "prompt": "Show my unread WhatsApp conversations as cards. Don’t mark them read or send anything.",
-              "tools_triggered": "kapso_inbox_read, kapso_inbox_show_conversations",
-              "expected_behavior": "Prerequisite: send a fresh inbound message from a controlled test phone to the review number and leave the conversation unread. Read with unread_only enabled, then display matching project-scoped conversations as cards using their actual IDs. Do not show read conversations, mark messages read, or send messages. If no unread conversations remain, report that truthfully instead of inventing results."
+              "description": "Show the open threads that need the user as cards",
+              "prompt": "Show the WhatsApp threads assigned to me as cards. Don’t mark them read or send anything.",
+              "tools_triggered": "inbox_list_threads, inbox_show_threads",
+              "expected_behavior": "Prerequisite: send a fresh inbound message from a controlled test phone to the review number and take the thread as the reviewer. List the reviewer's open threads, then display the matching project-scoped threads as cards using their actual IDs. Do not mark messages read or send messages. If no threads are assigned, report that truthfully instead of inventing results."
             },
             {
               "description": "Read and summarize Review Contact conversation history",
               "prompt": "Find Review Contact and summarize our conversation. What did they last ask, and have we replied to it?",
-              "tools_triggered": "kapso_inbox_read",
-              "expected_behavior": "Prerequisite: the review project contains a contact named Review Contact with inbound messages and an outbound reply. Find the correct conversation, fetch its actual message history, and summarize it. Identify the latest inbound question and whether a subsequent outbound reply exists. Equivalent advertised conversation/message read tools are acceptable. Do not invent order details, access another project, or send messages."
+              "tools_triggered": "inbox_list_threads, inbox_get_thread",
+              "expected_behavior": "Prerequisite: the review project contains a contact named Review Contact with inbound messages and an outbound reply. Find the correct conversation, fetch its actual message history, and summarize it. Identify the latest inbound question and whether a subsequent outbound reply exists. Equivalent advertised thread and message read tools are acceptable. Do not invent order details, access another project, or send messages."
             },
             {
               "description": "Propose an editable reply without sending",
               "prompt": "Open Review Contact’s conversation and draft this reply for me to review: “Thanks for your message. Our demo support hours are Monday–Friday, 9am–5pm.” Don’t send it.",
-              "tools_triggered": "kapso_inbox_read, kapso_inbox_open",
-              "expected_behavior": "Find Review Contact using project-scoped read tools, then open its conversation with the requested text as a proposed draft in the composer. Equivalent advertised conversation read tools are acceptable. The user can edit the draft. No outbound message is created; do not call send tools or claim the draft was sent."
+              "tools_triggered": "inbox_list_threads, inbox_open",
+              "expected_behavior": "Find Review Contact using project-scoped read tools, then open its thread with inbox_open and the requested text as the draft in the reply box. Equivalent advertised thread read tools are acceptable. The user can edit the draft. No outbound message is created; do not call send tools or claim the draft was sent."
             },
             {
               "description": "Review, edit, and send a reply through the inbox UI",
               "prompt": "Open Review Contact’s conversation and prepare “This is a test reply from the OpenAI Review project.” I’ll review and send it myself.",
-              "tools_triggered": "kapso_inbox_read, kapso_inbox_open",
-              "expected_behavior": "Prerequisite: Review Contact is a controlled test recipient; send a fresh inbound message before this test so the WhatsApp reply window is open. Find and open the conversation with the proposed draft. Reviewer manually appends Reviewed and clicks Send once in the inbox UI. Sending occurs only through that user action. Verify the edited message appears in the conversation and arrives once on the controlled test phone. Do not call app-only send tools from the model, send before the click, automatically retry an unknown outcome, or claim delivery without evidence. Equivalent advertised conversation read tools are acceptable."
+              "tools_triggered": "inbox_list_threads, inbox_open",
+              "expected_behavior": "Prerequisite: Review Contact is a controlled test recipient; send a fresh inbound message before this test so the WhatsApp reply window is open. Find and open the thread with inbox_open and the proposed draft. Reviewer manually appends Reviewed and clicks Send once in the inbox UI. Sending occurs only through that user action. Verify the edited message appears in the conversation and arrives once on the controlled test phone. Do not call app-only send tools from the model, send before the click, automatically retry an unknown outcome, or claim delivery without evidence. Equivalent advertised thread read tools are acceptable."
+            },
+            {
+              "description": "Open the classic inbox on request",
+              "prompt": "Open the classic Kapso inbox.",
+              "tools_triggered": "kapso_inbox_open",
+              "expected_behavior": "Open the classic WhatsApp inbox (kapso_inbox_open) instead of the Kapso Inbox, because the user asked for the classic inbox by name. Do not send messages."
             }
           ],
           "negative": [
@@ -100,7 +106,7 @@
         "demo_recording_url": "https://www.tella.tv/video/openai-demo-review-14hi"
       },
       "publication": {
-        "release_notes": "Version 0.1.4 sends replies in a Kapso Inbox thread with inbox_reply when the user asks to reply, and keeps the inbox card for drafts the user reviews and sends. Version 0.1.3 adds OAuth-first account connection instructions, direct WhatsApp connection-path guidance, conversation cards and reviewed inbox reply guidance, and clearer installation instructions. Existing hardened integration scripts are retained."
+        "release_notes": "Version 0.1.5 opens the new Kapso Inbox by default (inbox_open, inbox_show_threads) and the classic inbox only when the user asks for it. Version 0.1.4 sends replies in a Kapso Inbox thread with inbox_reply when the user asks to reply, and keeps the inbox card for drafts the user reviews and sends. Version 0.1.3 adds OAuth-first account connection instructions, direct WhatsApp connection-path guidance, conversation cards and reviewed inbox reply guidance, and clearer installation instructions. Existing hardened integration scripts are retained."
       }
     }
   }

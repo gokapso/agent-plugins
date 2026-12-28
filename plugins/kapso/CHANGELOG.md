@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.5
+
+- The inbox guidance and review test cases use the new Kapso Inbox views: `inbox_open` for Open Kapso and drafts the user reviews, `inbox_show_threads` for thread cards, and `inbox_list_threads` / `inbox_get_thread` for reading.
+- The classic inbox (`kapso_inbox_*`) opens only when the user asks for the classic or old inbox, or when the server does not list `inbox_open`, as with API-key connections.
+- The unread-conversations starter prompt and review case now ask for the threads assigned to the user: the Kapso Inbox tools do not filter by unread yet.
+
 ## 0.1.4
 
 - Separated sending from reviewing in the inbox guidance: a reply in a Kapso Inbox thread sends with `inbox_reply`, other WhatsApp sends use `send_whatsapp_message`; `kapso_inbox_open` is for drafts the user reviews and sends.

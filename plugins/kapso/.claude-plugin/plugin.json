@@ -2,7 +2,7 @@
   "name": "kapso",
   "displayName": "Kapso",
   "description": "Read and answer WhatsApp conversations, connect numbers, and build or debug WhatsApp automations with your Kapso account.",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "author": {
     "name": "Kapso",
     "email": "dev@kap.so",

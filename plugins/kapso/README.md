@@ -2,11 +2,13 @@
 
 ## Description
 
-Use Kapso in ChatGPT to find unread WhatsApp conversations, summarize message history, and review replies in the inbox. The package also provides skills, helper scripts, examples, and a remote MCP connection for building, integrating, and observing WhatsApp automations in supported agent hosts.
+Kapso connects your AI assistant to WhatsApp. Find unread conversations, summarize message history, and review replies in the inbox. Developers can also build, integrate, and debug WhatsApp automations with the included skills, helper scripts, examples, and remote MCP connection.
+
+Use it in Claude, Claude Code, ChatGPT, Codex, and Cursor. You need a Kapso account, which you can create when you connect.
 
 ## Features
 
-- Manage your WhatsApp inbox in ChatGPT: find conversations, read and summarize messages, and review or edit replies before sending them from the inbox UI.
+- Manage your WhatsApp inbox: find conversations, read and summarize messages, and review or edit replies before sending them from the inbox UI.
 - Connect WhatsApp to products with setup links, connection detection, webhooks, sends, templates, media, and WhatsApp Flows.
 - Build Kapso workflows with WhatsApp and Project Event triggers, Project Event emissions, AI steps, functions, app integrations, data tables, and execution controls.
 - Observe production issues with Findings and unified project log search across API calls, Meta events, workflow events, webhook deliveries, message delivery, template health, number health, and error patterns.
@@ -14,6 +16,17 @@ Use Kapso in ChatGPT to find unread WhatsApp conversations, summarize message hi
 - Keep risky operations behind explicit user approval for sends, Project Event emissions, deploys, deletes, webhook changes, template creation, setup links, workflow mutations, and Finding lifecycle changes.
 
 ## Installation
+
+### Claude Code
+
+Add the Kapso marketplace and install the plugin:
+
+```text
+/plugin marketplace add gokapso/agent-plugins
+/plugin install kapso@kapso
+```
+
+Then run `/mcp`, select the `kapso` server, and authenticate in the browser. Sign in to Kapso, choose a project, and approve access. No API key is needed. Claude Code shows results as text; the inbox and setup screens need an app that can display them.
 
 ### ChatGPT
 
@@ -110,6 +123,15 @@ codex mcp login kapso
 ```
 
 Maintainer note: the plugin includes both `mcp.json` and `.mcp.json` because different agent hosts look for different MCP config filenames. They intentionally point to the same Kapso remote MCP endpoint.
+
+## What the Plugin Runs and Sends
+
+- **Kapso MCP server:** requests go to `https://api.kapso.ai/mcp`, using the access you approve when you sign in. They can include WhatsApp messages, contact details, and project configuration, depending on what you ask for.
+- **Helper scripts:** the skills include Node.js scripts for direct API work. They run only when the assistant or you start them; the plugin has no hooks and starts no background process. They read `KAPSO_API_BASE_URL` and `KAPSO_API_KEY` from your environment and send the key only to the API host you set, normally `https://api.kapso.ai`. The optional preflight script runs the local `kapso` CLI to check its version and status.
+- **API reference lookup:** the `openapi-explore.mjs` scripts download public API specifications from the [Kapso docs](https://docs.kapso.ai) and do not send your API key.
+- **Optional packages:** some workflows suggest installing `@kapso/cli`, `@kapso/workflows`, or the scripts' `yaml` dependency from npm. Nothing is installed when you add the plugin.
+
+Kapso delivers messages through Meta's WhatsApp Business Platform. See the privacy policy below for how Kapso handles data.
 
 ## Examples
 

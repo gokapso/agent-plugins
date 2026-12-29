@@ -32,3 +32,8 @@ jobs:
 
       - name: Check JavaScript syntax
         run: npm run check:syntax
+
+      - name: Validate the Claude plugin
+        run: |
+          npx --yes @anthropic-ai/claude-code@2.1.358 plugin validate .
+          npx --yes @anthropic-ai/claude-code@2.1.358 plugin validate plugins/kapso

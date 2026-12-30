@@ -6,7 +6,7 @@
     "test:integration": "node --test tests/integrate-whatsapp.test.mjs",
     "check:syntax": "node scripts/check-syntax.mjs",
     "validate:schemas": "node scripts/validate-schemas.mjs",
-    "validate": "node scripts/validate-schemas.mjs && node scripts/validate-structure.mjs && node scripts/validate-codex.mjs && node scripts/validate-release.mjs"
+    "validate": "node scripts/validate-schemas.mjs && node scripts/validate-structure.mjs && node scripts/validate-codex.mjs && node scripts/validate-release.mjs && node scripts/validate-claude-directory.mjs"
   },
   "devDependencies": {
     "ajv": "^8.18.0",

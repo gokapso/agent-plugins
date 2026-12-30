@@ -48,6 +48,8 @@ Install the plugin:
 /plugin install kapso@kapso
 ```
 
+`plugins/kapso-claude` is the version for Claude's plugin directory. It has the same skills without helper scripts, because the directory's check refused them. The marketplace above installs `plugins/kapso`, which keeps the scripts.
+
 ## Codex
 
 Add the custom marketplace:
